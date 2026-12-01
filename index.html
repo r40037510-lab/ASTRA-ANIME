@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Astra Anime - your one-stop destination for the latest anime news, reviews, and ratings.">
+    <title>Astra Anime | News, Reviews &amp; Ratings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== HEADER / NAVIGATION ===== -->
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a href="#home" class="logo">ASTRA<span>ANIME</span></a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+            <label for="menu-toggle" class="menu-icon" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </label>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#browse">Browse</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#ratings">Ratings</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#browse" id="nav-watchlist">&#9829; Watchlist <span class="badge" id="nav-watch-count">0</span></a></li>
+                    <li><a href="#contact" class="nav-cta">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== HERO ===== -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <p class="eyebrow">Weekly Updates &bull; Reviews &bull; Ratings</p>
+                <h1>ASTRA <span class="accent">ANIME</span></h1>
+                <h2>Enjoy your best anime content, reviews, and ratings!</h2>
+                <p class="hero-text">Your one-stop destination for the latest anime news, reviews, and ratings.</p>
+                <div class="hero-buttons">
+                    <a href="#browse" class="btn btn-primary">Browse Anime</a>
+                    <a href="#ratings" class="btn btn-outline">Top Ratings</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BROWSE: SEARCH + FILTER + WATCHLIST ===== -->
+        <section id="browse" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Discover</p>
+                    <h2 class="section-title">Browse Anime</h2>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <label for="search" class="sr-only">Search anime</label>
+                        <input type="search" id="search" placeholder="Search by title or genre..." autocomplete="off">
+                    </div>
+
+                    <select id="genre-filter" aria-label="Filter by genre">
+                        <option value="all">All genres</option>
+                    </select>
+
+                    <select id="sort-by" aria-label="Sort anime">
+                        <option value="rating">Top rated</option>
+                        <option value="title">Title (A-Z)</option>
+                        <option value="year">Newest first</option>
+                    </select>
+
+                    <div class="view-tabs">
+                        <button type="button" class="tab" data-view="all" aria-pressed="true">All</button>
+                        <button type="button" class="tab" data-view="watchlist" aria-pressed="false">&#9829; Watchlist <span class="badge" id="watch-count">0</span></button>
+                    </div>
+                </div>
+
+                <p class="result-count" id="result-count" aria-live="polite"></p>
+
+                <div class="anime-grid" id="anime-grid"></div>
+
+                <div class="empty-state" id="empty-state" hidden></div>
+            </div>
+        </section>
+
+        <!-- ===== LATEST REVIEWS ===== -->
+        <section id="reviews" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">From the community</p>
+                    <h2 class="section-title">Latest Reviews</h2>
+                </div>
+
+                <div class="review-feed" id="review-feed"></div>
+            </div>
+        </section>
+
+        <!-- ===== TOP RATINGS ===== -->
+        <section id="ratings" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Our picks</p>
+                    <h2 class="section-title">Top Ratings</h2>
+                </div>
+
+                <ol class="rating-list" id="top-list"></ol>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section id="about" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Who we are</p>
+                    <h2 class="section-title">About Astra Anime</h2>
+                </div>
+
+                <div class="about-grid">
+                    <p>
+                        Astra Anime is a fan-made hub for anime lovers. Every week we bring you honest
+                        reviews, clear ratings, and the latest news so you always know what to watch next.
+                    </p>
+                    <ul class="feature-list">
+                        <li><strong>Weekly updates</strong> Fresh posts every week.</li>
+                        <li><strong>Honest reviews</strong> No hype, just our real opinion.</li>
+                        <li><strong>Simple ratings</strong> Easy scores to help you choose.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Get in touch</p>
+                    <h2 class="section-title">Contact Us</h2>
+                </div>
+
+                <form class="contact-form" id="contact-form" action="#" method="post">
+                    <div class="form-row">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <p class="form-success" id="contact-status" role="status"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a href="#home" class="logo">ASTRA<span>ANIME</span></a>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#browse">Browse</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#ratings">Ratings</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <p class="copyright">&copy; 2026 Astra Anime. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== ANIME DETAILS POP-UP (filled by script.js) ===== -->
+    <div id="modal" class="modal" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close" data-close aria-label="Close details">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- small message that pops up at the bottom -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
